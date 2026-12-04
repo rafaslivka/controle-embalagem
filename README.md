@@ -2,9 +2,17 @@
 
 [**Abrir o Controle de Embalagens**](https://rafaslivka.github.io/controle-embalagem/)
 
-O site pode ser usado no computador, celular ou coletor RF com acesso à internet. Confira se aparece **Banco compartilhado**. No computador, as abas ficam no menu lateral. No RF ou celular, deslize o menu para ver todas as abas e role a página para ver as fotos.
+O site pode ser usado no computador, celular ou coletor RF com acesso à internet. Confira se aparece **Banco compartilhado**. No computador, as abas ficam no menu lateral. No RF ou celular, role a página para ver as fotos. O menu depende do perfil de acesso.
 
-O acesso é sem login. Quem tem o link pode consultar e salvar alterações. **Bipar um produto serve para consultar a embalagem. A consulta não dá baixa no estoque.**
+O acesso exige e-mail e senha. O **operador** acessa apenas a Consulta SKU, com fotos e manuais em modo de leitura. O **administrador** acessa todas as abas e pode cadastrar e editar dados, fotos e orientações. **Bipar um produto serve para consultar a embalagem. A consulta não dá baixa no estoque.**
+
+## Como entrar e sair
+
+1. Abra o site e informe o e-mail e a senha fornecidos pelo responsável.
+2. Clique em **Entrar**. O perfil aparece no topo da tela.
+3. Ao terminar ou trocar de pessoa no coletor, clique em **Sair**.
+
+Se a sessão expirar, entre novamente. Não há cadastro público de usuários no site. As seções de cadastro, edição, inventário e compras deste manual são exclusivas do administrador. Se faltar vínculo ou orientação, o operador deve solicitar o cadastro ao supervisor.
 
 ## 1. Como saber qual caixa usar
 
@@ -112,3 +120,12 @@ Marcar a compra como **RECEBIDO** retira a quantidade do trânsito. O saldo fís
 - Em **Cadastros → Parâmetros de estoque**, consulte ou ajuste prazo de entrega, margem de segurança e cobertura crítica. Esses valores afetam os alertas de compra.
 
 Se aparecer a mensagem de que **outra estação salvou alterações**, atualize a página, confira o registro mais recente e reaplique sua alteração se ela ainda for necessária.
+
+
+## Configuração técnica do acesso
+
+A autenticação usa Supabase Auth. As senhas não ficam no código ou neste repositório. O perfil é consultado no banco a partir do usuário autenticado e de uma lista privada de e-mails autorizados. Não se utiliza metadata editável pelo usuário para conceder acesso.
+
+A migração `supabase/migrations/20261204_access_roles.sql` protege as RPCs existentes, preservando as regras de negócio e os anexos. Apenas o administrador pode salvar estado, enviar arquivos ou editar fotos. O operador recebe os dados necessários à consulta. Chamadas anônimas são bloqueadas.
+
+Antes de publicar esta versão, criar e confirmar as duas contas no painel oficial do Supabase Auth e aplicar a migração no projeto de embalagens. Não reaplicar scripts antigos de instalação, pois eles podem reabrir permissões públicas. O repositório e a base inicial estática continuam públicos no GitHub; o login protege as operações e os dados compartilhados no banco, não o histórico público do repositório.
