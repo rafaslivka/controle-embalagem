@@ -40,3 +40,42 @@ textarea{width:100%;resize:vertical}
 [hidden]{display:none!important}#account{display:flex;align-items:center;gap:12px}#account span{border:0;padding:0;font-size:14px}#account button{min-height:44px}
 body.login-page{display:block}body.login-page header{position:static;width:auto;height:auto}body.login-page nav{display:none}body.login-page main{margin:0 auto;padding:clamp(24px,6vw,80px) 16px;max-width:560px}.login-card{padding:clamp(20px,4vw,36px);box-shadow:0 15px 45px #102d4210;border-top:4px solid #118576}.login-card h1{font-size:32px;line-height:1.2;margin-top:18px}.login-card form{display:grid;gap:16px;margin-top:24px}.login-card label{font-size:14px}.login-card input{font-size:16px;min-height:48px}.login-card input[type=checkbox]{min-height:20px;width:20px}.login-card button{min-height:48px;font-size:16px}.login-card .login-help{font-size:14px;margin:22px 0 0}.login-card #loginError{color:#a52929;margin:0;font-size:14px}
 @media(max-width:600px){header{flex-wrap:wrap;gap:10px}#account{width:100%;justify-content:space-between}header small{margin-left:0}.login-card h1{font-size:27px}}
+
+/* Sidebar controls stay outside the scrolling navigation. */
+#themeToggle{min-height:44px;white-space:nowrap;flex-shrink:0}
+#account:empty{display:none}
+@media(min-width:1050px){
+ body:not(.login-page) header{z-index:1}
+ body:not(.login-page) nav{z-index:2;bottom:250px;overflow-y:auto;overscroll-behavior:contain}
+ body:not(.login-page) nav button{flex-shrink:0}
+ body:not(.login-page) #account{position:absolute;bottom:78px;left:16px;right:16px;display:grid;gap:10px}
+ body:not(.login-page) #account span{overflow-wrap:anywhere}
+ body:not(.login-page) #account button{width:100%}
+ body:not(.login-page) #themeToggle{position:absolute;bottom:20px;left:16px;right:16px;width:190px}
+ body:not(.login-page) header small{bottom:188px;left:16px;margin:0;max-width:190px}
+}
+body.login-page header{flex-direction:row;align-items:center;flex-wrap:wrap;gap:16px;padding:18px 24px}
+body.login-page header small{position:static;margin-left:auto}
+body.login-page #themeToggle{position:static;width:auto}
+@media(max-width:1049px){header{flex-wrap:wrap;gap:12px}#account{margin-left:auto}#themeToggle{margin-left:0}}
+@media(max-width:600px){body.login-page header{padding:16px;gap:12px}body.login-page header small{margin-left:0}#themeToggle{width:100%}}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e5edf4;--line:#385265;--mist:#233c4d}
+[data-theme="dark"] body{background:#0d1c28;color:#e0eaf1}
+[data-theme="dark"] section,[data-theme="dark"] article,[data-theme="dark"] dialog{background:#172c3b;border-color:#385265}
+[data-theme="dark"] p,[data-theme="dark"] summary,[data-theme="dark"] label,[data-theme="dark"] dt,[data-theme="dark"] .muted,[data-theme="dark"] .metric span{color:#bacdd9}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:#102330;color:#e5edf4;border-color:#527084}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#96afbf}
+[data-theme="dark"] button.secondary,[data-theme="dark"] .close{background:#304d60;color:#e3f4f6}
+[data-theme="dark"] .metric b{color:#e0f4f2}
+[data-theme="dark"] th{background:#233c4d;color:#e0edf3}
+[data-theme="dark"] td,[data-theme="dark"] th{border-color:#385265}
+[data-theme="dark"] .pill{background:#204c47;color:#a9f1d8}
+[data-theme="dark"] .warn{background:#584823;color:#ffe5a4}
+[data-theme="dark"] .empty{border-color:#527084;color:#bacdd9}
+[data-theme="dark"] .gallery article,[data-theme="dark"] #upload,[data-theme="dark"] #bindBox,[data-theme="dark"] .photoStage{background:#203747}
+[data-theme="dark"] .gallery a,[data-theme="dark"] .link{color:#88e3d3}
+[data-theme="dark"] nav button{color:#c9dfe9}
+[data-theme="dark"] nav button.active,[data-theme="dark"] nav button:hover{background:#254d60;color:#b0f2df}
+[data-theme="dark"] .login-card #loginError{color:#ffb6b6}
+@media(max-width:1049px){[data-theme="dark"] nav{background:#172c3b;border-color:#385265}}
