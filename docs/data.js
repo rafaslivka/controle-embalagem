@@ -8,14 +8,15 @@ const localKey='buiatte.embalagens.v1';
 const endpoint=CONEXAO.url.replace(/\/$/,'');
 async function api(name,args){
  const headers={'Content-Type':'application/json',apikey:CONEXAO.chave};
- if(CONEXAO.chave.startsWith('eyJ'))headers.Authorization='Bearer '+CONEXAO.chave;
+ headers.Authorization='Bearer '+await Auth.token();
  const res=await fetch(endpoint+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(args)});
- if(!res.ok){const msg=await res.text();throw Error(msg.includes('CONFLITO')?'Outra estação salvou alterações. Atualize a página e repita.':'Falha no banco ('+res.status+'). Confira a conexão, a chave e o SQL de instalação.')}
+ if(!res.ok){if(res.status===401){Auth.clear();window.dispatchEvent(new Event('sessionexpired'));throw Error('Sessão expirada. Entre novamente.')}if(res.status===403)throw Error('Seu perfil não tem permissão para esta ação.');const msg=await res.text();throw Error(msg.includes('CONFLITO')?'Outra estação salvou alterações. Atualize a página e repita.':'Falha no banco ('+res.status+'). Confira a conexão, a chave e o SQL de instalação.')}
  return res.json()
 }
 async function loadState(){let s=online?await api('emb_ler',{}):JSON.parse(localStorage.getItem(localKey)||'null');if(s){revision=s.rev;if(s.dados)db=s.dados}}
 let saving=false;
 async function change(fn){
+ requireAdmin();
  if(saving)throw Error('Aguarde a gravação em andamento.');
  saving=true;
  try{const next=structuredClone(db);fn(next);
