@@ -126,6 +126,6 @@ Se aparecer a mensagem de que **outra estação salvou alterações**, atualize 
 
 A autenticação usa Supabase Auth. As senhas não ficam no código ou neste repositório. O perfil é consultado no banco a partir do usuário autenticado e de uma lista privada de e-mails autorizados. Não se utiliza metadata editável pelo usuário para conceder acesso.
 
-A migração `supabase/migrations/20261204_access_roles.sql` protege as RPCs existentes, preservando as regras de negócio e os anexos. Apenas o administrador pode salvar estado, enviar arquivos ou editar fotos. O operador recebe os dados necessários à consulta. Chamadas anônimas são bloqueadas.
+A migração `20261204_access_roles.sql` protege as RPCs existentes, preservando as regras de negócio e os anexos. Apenas o administrador pode salvar estado, enviar arquivos ou editar fotos. O operador recebe os dados necessários à consulta. Chamadas anônimas são bloqueadas.
 
 Antes de publicar esta versão, criar e confirmar as duas contas no painel oficial do Supabase Auth e aplicar a migração no projeto de embalagens. Não reaplicar scripts antigos de instalação, pois eles podem reabrir permissões públicas. O repositório e a base inicial estática continuam públicos no GitHub; o login protege as operações e os dados compartilhados no banco, não o histórico público do repositório.
